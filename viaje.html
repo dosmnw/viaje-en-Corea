@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Hola Seúl! - Guía de Seúl para Amigos Españoles</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR, Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for Beautiful UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', 'Noto Sans KR', sans-serif;
+            background-color: #fcfbfa;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header / Hero Section -->
+    <header class="relative overflow-hidden bg-slate-900 text-white py-16 md:py-24 px-4">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-600 rounded-full filter blur-3xl opacity-20"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-600 rounded-full filter blur-3xl opacity-20"></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Flags / Badges -->
+            <div class="flex justify-center items-center space-x-3 mb-6">
+                <span class="flex items-center bg-red-600/20 text-red-400 text-xs px-3 py-1 rounded-full border border-red-500/30 font-bold tracking-wider">
+                    <span class="mr-1.5">🇪🇸</span> ESPAÑA
+                </span>
+                <span class="text-slate-500"><i class="fa-solid fa-arrows-left-right"></i></span>
+                <span class="flex items-center bg-blue-600/20 text-blue-400 text-xs px-3 py-1 rounded-full border border-blue-500/30 font-bold tracking-wider">
+                    <span class="mr-1.5">🇰🇷</span> COREA
+                </span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                ¡Bienvenido a Seúl!
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 font-light max-w-2xl mx-auto leading-relaxed">
+                Una guía de viaje súper completa, saludable y divertida para tu primera visita a Seúl. ¡Explora 13 atracciones increíbles y 15 deliciosas comidas coreanas sin picante adaptadas a tu paladar!
+            </p>
+            
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#places" onclick="switchTab('places')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-3 rounded-xl transition duration-300 shadow-lg shadow-amber-500/20 text-sm md:text-base">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i> Ver 13 Lugares Top
+                </a>
+                <a href="#survival" onclick="switchTab('survival')" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-6 py-3 rounded-xl transition duration-300 text-sm md:text-base">
+                    <i class="fa-solid fa-comment-dots mr-2"></i> Expresiones Útiles 💬
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <span class="font-bold text-lg text-slate-900 tracking-wider flex items-center">
+                    <span class="text-amber-500 mr-2">✦</span> SEOUL MATE
+                </span>
+                <div class="flex space-x-1 md:space-x-4 overflow-x-auto">
+                    <button onclick="switchTab('places')" id="btn-places" class="tab-btn px-3 py-2 text-sm font-semibold rounded-lg text-amber-600 bg-amber-50">
+                        <i class="fa-solid fa-compass mr-1.5"></i>Lugares (13)
+                    </button>
+                    <button onclick="switchTab('foods')" id="btn-foods" class="tab-btn px-3 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+                        <i class="fa-solid fa-utensils mr-1.5"></i>Comida (15)
+                    </button>
+                    <button onclick="switchTab('itinerary')" id="btn-itinerary" class="tab-btn px-3 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+                        <i class="fa-solid fa-calendar-days mr-1.5"></i>Rutas (Itinerario)
+                    </button>
+                    <button onclick="switchTab('survival')" id="btn-survival" class="tab-btn px-3 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50">
+                        <i class="fa-solid fa-language mr-1.5"></i>Idioma (Supervivencia)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Containers -->
+    <main class="max-w-4xl mx-auto px-4 py-12">
+
+        <!-- TAB 1: PLACES (장소 - 13개 명소) -->
+        <section id="sec-places" class="tab-content block space-y-12">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100/60 px-3 py-1 rounded-full">¡Explora Seúl!</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">13 Lugares Imprescindibles en Seúl</h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">Una selección de las mejores atracciones de la capital, ideales para pasear, tomar fotos espectaculares y conocer la cultura coreana.</p>
+            </div>
+
+            <!-- Places Grid -->
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Place 1: Palacio Gyeongbokgung -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG Drawing of Gyeongbokgung Palace -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-red-50 to-amber-100 flex flex-col justify-end p-6">
+                                <div class="absolute right-12 top-6 w-20 h-20 bg-amber-300/30 rounded-full blur-md"></div>
+                                <svg class="w-full h-32 text-slate-800" viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M40,130 L360,130 M60,130 L60,100 L70,85 L120,85 L130,100 L130,130 M270,130 L270,100 L280,85 L330,85 L340,100 L340,130" stroke="currentColor" stroke-width="4"/>
+                                    <path d="M120,130 L120,70 L140,55 L260,55 L280,70 L280,130" stroke="currentColor" stroke-width="4"/>
+                                    <path d="M100,65 C150,35 250,35 300,65" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M50,95 C100,75 150,75 200,95" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M200,95 C250,75 300,75 350,95" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="200" cy="95" r="10" fill="#cd2e3a"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-red-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold uppercase tracking-wider shadow">Palacio Real</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Palacio Gyeongbokgung</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.9</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">경복궁</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                El palacio real más grande y majestuoso de la dinastía Joseon. Es súper popular alquilar un traje tradicional coreano (Hanok) para pasear por sus jardines y tomar fotos de ensueño (¡si vistes Hanok, la entrada es gratuita!).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Gyeongbokgung (Línea 3)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 2: Aldea Hanok Bukchon -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-amber-50 to-orange-100 flex flex-col justify-end p-6">
+                                <div class="absolute right-10 top-10 w-20 h-20 bg-orange-300/40 rounded-full blur-lg"></div>
+                                <svg class="w-full h-32 text-slate-700" viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M50,130 L350,130 M100,130 L100,100 L110,80 L140,80 L150,100 L150,130 M250,130 L250,90 L270,70 L330,70 L350,90 L350,130" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M80,95 C120,70 180,70 220,95" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+                                    <path d="M230,85 C270,60 330,60 370,85" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-slate-900/80 text-white text-xs px-3 py-1.5 rounded-xl font-bold backdrop-blur-sm">HISTORIA & PASEO</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Aldea Hanok de Bukchon & Ikseon-dong</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.9</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">북촌 한옥마을 & 익선동</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Te recordará al encantador barrio del Albaicín en Granada por sus estrechos callejones históricos. Es un laberinto de preciosas casas tradicionales convertidas en acogedoras cafeterías y tiendecitas de souvenirs.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación de Anguk (Línea 3)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Bukchon+Hanok+Village+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 3: Myeong-dong -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Shopping / Street Neon -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-pink-500 to-purple-800 flex flex-col justify-end p-6">
+                                <div class="absolute left-1/4 top-10 text-white font-black opacity-20 text-6xl">SHOP</div>
+                                <svg class="w-full h-24 text-white" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="50" y="20" width="80" height="70" rx="10" stroke="currentColor" stroke-width="3" fill="none"/>
+                                    <path d="M90,20 C90,10 100,10 100,20" stroke="currentColor" stroke-width="3"/>
+                                    <circle cx="250" cy="50" r="30" stroke="#f472b6" stroke-width="4"/>
+                                    <path d="M235,50 L265,50 M250,35 L250,65" stroke="#f472b6" stroke-width="4"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-pink-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Moda & Comida Callejera</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Myeong-dong</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">명동</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                El distrito de compras más famoso y vibrante de Seúl. Es legendario por sus tiendas de cosméticos, ropa y, especially, por su calle peatonal llena de puestos nocturnos con la mejor comida callejera.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Myeong-dong (Línea 4)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Myeong-dong+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 4: Hongdae -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Music/Youth culture -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-pink-600 flex flex-col justify-end p-6">
+                                <svg class="w-full h-24 text-white" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="100" cy="50" r="25" fill="#f472b6" opacity="0.6"/>
+                                    <path d="M120,40 L160,20 L160,60" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="250" cy="50" r="30" stroke="currentColor" stroke-width="3"/>
+                                    <circle cx="250" cy="50" r="10" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-indigo-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Cultura Joven & Arte</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Hongdae</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">홍대</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                El corazón de la cultura juvenil y el arte urbano en Seúl. Por las tardes, sus calles peatonales se llenan de jóvenes talentosos cantando y bailando K-pop en directo (busking), rodeados de cafeterías temáticas súper originales.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Univ. Hongik (Línea 2)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Hongdae+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 5: Mercado de Gwangjang -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-red-50 to-amber-100 flex flex-col justify-end p-6">
+                                <div class="absolute left-6 top-6 w-12 h-12 bg-red-400/20 rounded-full"></div>
+                                <svg class="w-full h-32 text-slate-700" viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="80" y="80" width="100" height="50" rx="8" fill="#f59e0b" stroke="currentColor" stroke-width="3"/>
+                                    <circle cx="130" cy="105" r="15" fill="#ef4444"/>
+                                    <line x1="130" y1="80" x2="130" y2="60" stroke="currentColor" stroke-width="3"/>
+                                    <rect x="220" y="70" width="100" height="60" rx="4" fill="#10b981" stroke="currentColor" stroke-width="3"/>
+                                    <path d="M240,100 Q270,80 300,100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-slate-900/80 text-white text-xs px-3 py-1.5 rounded-xl font-bold backdrop-blur-sm">VIDA LOCAL & TAPAS</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Mercado de Gwangjang</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">광장시장</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Conecta con la animada cultura de tapeo de los mercados de España. Pide unas crujientes tortitas de verduras (Bindaetteok) y comparte mesa con la gente local para una inmersión cultural única.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Jongno 5-ga (Línea 1)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Gwangjang+Market+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 6: Torre N de Seúl -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-purple-900 to-slate-900 flex flex-col justify-end p-6">
+                                <div class="absolute right-12 top-6 w-32 h-32 bg-purple-500/10 rounded-full filter blur-xl"></div>
+                                <svg class="w-full h-32 text-slate-400" viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M200,140 L200,40 L195,35 L205,35 L200,40 M200,35 L200,10" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+                                    <ellipse cx="200" cy="50" rx="15" ry="8" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
+                                    <path d="M150,140 C170,110 230,110 250,140" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-slate-900/80 text-white text-xs px-3 py-1.5 rounded-xl font-bold backdrop-blur-sm">VISTAS PANORÁMICAS</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Torre N de Seúl (Namsan)</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.7</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">남산서울타워</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Situada en la cima del monte Namsan, ofrece unas vistas nocturnas espectaculares e inigualables de 360 grados de toda la metrópolis. El teleférico es una experiencia muy romántica.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Myeongdong (Línea 4)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=N+Seoul+Tower" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 7: Parque del Río Han -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-900 flex flex-col justify-end p-6">
+                                <div class="absolute left-1/2 top-8 -translate-x-1/2 w-20 h-20 bg-amber-500 rounded-full opacity-60 filter blur-sm"></div>
+                                <svg class="w-full h-24 text-white" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0,80 Q100,60 200,80 T400,80" fill="none" stroke="#60a5fa" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M0,90 Q100,75 200,90 T400,90" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-slate-900/80 text-white text-xs px-3 py-1.5 rounded-xl font-bold backdrop-blur-sm">TERRAZA & PICNIC</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Parque Banpo (Río Han)</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.9</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">반포 한강공원</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Relájate en el césped frente al río mentre contemplas el espectáculo de la Fuente de Arcoíris del puente y compartes un picnic de pollo crujiente al atardecer.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Express Bus Terminal</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Banpo+Hangang+Park+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 8: DDP -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Futuristic Architecture -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-700 to-slate-900 flex flex-col justify-end p-6">
+                                <svg class="w-full h-24 text-slate-300" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M50,80 C150,20 250,20 350,80" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                                    <path d="M80,85 C180,45 220,45 320,85" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                                    <ellipse cx="200" cy="50" rx="30" ry="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-slate-800 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Diseño & Moda</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Dongdaemun Design Plaza</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.7</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">동대문디자인플라자 (DDP)</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Diseñado por la mundialmente famosa arquitecta Zaha Hadid. Su estructura metálica y curvas futuristas sin una sola columna recta son una maravilla del diseño contemporáneo internacional.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Dongdaemun History & Culture Park</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Dongdaemun+Design+Plaza" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 9: Cheonggyecheon -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Stream in City -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-teal-50 to-emerald-100 flex flex-col justify-end p-6">
+                                <svg class="w-full h-24 text-teal-600" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0,50 Q100,20 200,50 T400,50" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                    <path d="M0,65 Q100,35 200,65 T400,65" stroke="#34d399" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                    <rect x="180" y="20" width="40" height="20" rx="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-teal-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Naturaleza Urbana</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Arroyo Cheonggyecheon</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">청계천</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Un oasis de paz de más de 11 km en pleno corazón financiero de Seúl. Es ideal para dar un paseo súper relajante con los pies en el agua y contemplar las luces de los rascacielos reflejadas en el agua.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Gwanghwamun (Línea 5)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Cheonggyecheon+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 10: Insadong & Jogyesa -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Temple Lanterns -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-yellow-100 to-orange-200 flex flex-col justify-end p-6">
+                                <svg class="w-full h-24 text-red-600" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="100" cy="40" r="15" fill="currentColor"/>
+                                    <line x1="100" y1="55" x2="100" y2="80" stroke="currentColor" stroke-width="3"/>
+                                    <circle cx="200" cy="30" r="15" fill="#eab308"/>
+                                    <line x1="200" y1="45" x2="200" y2="70" stroke="#eab308" stroke-width="3"/>
+                                    <circle cx="300" cy="40" r="15" fill="#3b82f6"/>
+                                    <line x1="300" y1="55" x2="300" y2="80" stroke="#3b82f6" stroke-width="3"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-orange-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Tradición & Budismo</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Insadong & Templo Jogyesa</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.7</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">인사동 & 조계사</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Insadong es una calle repleta de galerías de arte y tiendas de té tradicional. Justo al lado está el templo Jogyesa, el templo principal del budismo coreano, adornado con coloridos faroles de papel.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Anguk (Línea 3)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Insadong+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 11: Parque Naksan -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Fortress Wall and Sunset -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-orange-400 via-red-500 to-indigo-900 flex flex-col justify-end p-6">
+                                <div class="absolute right-8 top-6 w-16 h-16 bg-amber-400 rounded-full opacity-80 blur-sm"></div>
+                                <svg class="w-full h-24 text-slate-300" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0,90 L80,75 L160,85 L240,65 L320,70 L400,50 L400,100 L0,100 Z" fill="#475569"/>
+                                    <path d="M0,90 L80,75 L160,85 L240,65 L320,70 L400,50" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                    <line x1="80" y1="75" x2="80" y2="100" stroke="#1e293b" stroke-width="2"/>
+                                    <line x1="160" y1="85" x2="160" y2="100" stroke="#1e293b" stroke-width="2"/>
+                                    <line x1="240" y1="65" x2="240" y2="100" stroke="#1e293b" stroke-width="2"/>
+                                    <line x1="320" y1="70" x2="320" y2="100" stroke="#1e293b" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-orange-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow uppercase">Muralla & Atardecer</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Parque Naksan (Muralla Antigua)</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.8</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">낙산공원</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Un lugar mágico donde la muralla de piedra del siglo XIV se ilumina al anochecer. Ofrece un romántico y pintoresco sendero para caminar mientras contemplas las luces centelleantes de toda la ciudad.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Hyehwa (Línea 4)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Naksan+Park+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 12: Itaewon -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Global Food / World Map -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 to-purple-900 flex flex-col justify-end p-6">
+                                <svg class="w-full h-24 text-white opacity-40" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="200" cy="50" r="40" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+                                    <circle cx="200" cy="50" r="20" stroke="currentColor" stroke-width="1"/>
+                                </svg>
+                                <span class="absolute inset-0 flex items-center justify-center text-white font-extrabold text-2xl tracking-widest uppercase">Global Hub</span>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-indigo-800 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Internacional & Vistas</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Itaewon & Mirador de Namsan</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.6</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">이태원</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                El barrio más multicultural de Seúl, lleno de deliciosos restaurantes de cocina internacional de todo el mundo y miradores de moda desde donde contemplar la silueta iluminada de la montaña.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Itaewon (Línea 6)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Itaewon+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 13: Lotte World Tower -->
+                <div class="bg-white rounded-3xl border border-slate-100 overflow-hidden card-shadow hover:-translate-y-1 transition-transform duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 bg-slate-100 flex items-center justify-center overflow-hidden">
+                            <!-- Custom SVG of Tallest Skyscraper -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-sky-700 flex flex-col justify-end p-6">
+                                <svg class="w-full h-32 text-slate-200" viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M190,140 L195,10 L205,10 L210,140 Z" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+                                    <line x1="200" y1="10" x2="200" y2="140" stroke="#0284c7" stroke-width="2"/>
+                                    <ellipse cx="200" cy="140" rx="80" ry="10" fill="#0369a1" opacity="0.5"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-sky-600 text-white text-xs px-3 py-1.5 rounded-xl font-bold shadow">Rascacielos Mundial</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-extrabold text-slate-900">Lotte World Tower</h3>
+                                <span class="text-sm font-semibold text-amber-600">★ 4.9</span>
+                            </div>
+                            <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-3">롯데월드타워 & 석촌호수</p>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                Con 555 metros de altura, es el quinto rascacielos más alto de todo el planeta. Su mirador acristalado ‘Seoul Sky’ ofrece una impresionante panorámica de vértigo. Al lado se encuentra el precioso lago Seokchon.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2">
+                        <div class="border-t border-slate-50 pt-4 flex flex-col sm:flex-row justify-between items-stretch gap-2 text-xs text-slate-500">
+                            <span class="flex items-center"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> Estación Jamsil (Líneas 2, 8)</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Lotte+World+Tower+Seoul" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg text-center transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-pin mr-1"></i> Abrir en Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Pro Travel Tip for Spanish Guests -->
+            <div class="bg-amber-50 rounded-2xl p-6 border border-amber-200 flex items-start space-x-4">
+                <div class="bg-amber-500 text-slate-950 p-3 rounded-xl">
+                    <i class="fa-solid fa-lightbulb text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">💡 Consejo de viaje para amigos de España</h4>
+                    <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                        En España se suele comer y cenar un poco más tarde que en otros países, y la vida nocturna es muy valorada. En Seúl encontrarás una de las ciudades más seguras del mundo donde la gran mayoría de tiendas, restaurantes y medios de transporte funcionan hasta altas horas de la noche, ideal para explorar sin prisas y con total tranquilidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: FOODS (15 DELICIAS RECOMENDADAS SIN PICANTE Y TOTALMENTE SALUDABLES) -->
+        <section id="sec-foods" class="tab-content hidden space-y-12">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 bg-emerald-100/60 px-3 py-1 rounded-full">¡Buen Provecho!</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">15 Delicias coreanas sin picante perfectas para ti</h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">Hemos seleccionado platos completamente libres de picante, basados en ingredientes saludables y muy populares entre los europeos para garantizar una excelente experiencia culinaria.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Food Item 1: Galbitang -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-sky-50 rounded-2xl flex items-center justify-center text-sky-600 mb-4">
+                            <!-- Soup Bowl SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="32" cy="36" rx="22" ry="14" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+                                <path d="M10,36 L10,48 C10,54 22,56 32,56 C42,56 54,54 54,48 L54,36" fill="none" stroke="#1e293b" stroke-width="3"/>
+                                <rect x="22" y="14" width="8" height="12" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                                <rect x="34" y="10" width="8" height="12" rx="2" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Galbitang (Sopa de costilla de ternera)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">갈비탕</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Una sopa súper reconfortante elaborada con tiernas costillas de ternera cocinadas a fuego lento durante hours en un caldo claro, aromático y muy nutritivo. Su sabor recuerda a un consomé casero premium. No pica absolutamente nada y es una delicia saludable e imprescindible.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 2: Bulgogi -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 mb-4">
+                            <!-- Bulgogi Skillet SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="36" width="48" height="10" rx="5" fill="#4b5563"/>
+                                <path d="M4,41 L8,41 M56,41 L60,41" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M12,32 Q20,24 32,24 T52,32" fill="#b91c1c" opacity="0.8"/>
+                                <circle cx="22" cy="30" r="3" fill="#fbbf24"/>
+                                <circle cx="32" cy="27" r="2.5" fill="#f59e0b"/>
+                                <circle cx="42" cy="31" r="3.5" fill="#fbbf24"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Bulgogi (Ternera tierna marinada)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">불고기</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Finas tiras de ternera marinadas en una deliciosa salsa dulce de soja, sésamo, ajo y jugo de pera coreana. Tiene un sabor ligeramente dulce y ahumado muy agradable, ideal para comer combinado con arroz blanco o envuelto en hojas de lechuga fresca.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 3: Bibimbap -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-4">
+                            <!-- Bibimbap Bowl SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10,24 C10,40 22,50 32,50 C42,50 54,40 54,24 Z" fill="#d1d5db" stroke="#374151" stroke-width="3"/>
+                                <circle cx="32" cy="28" r="8" fill="#fef08a" stroke="#fbbf24" stroke-width="2"/>
+                                <circle cx="32" cy="28" r="4" fill="#f59e0b"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Bibimbap (Arroz con vegetales coloridos)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">비빔밥</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Un plato extremadamente saludable y estético. Combina una base de arroz caliente con brotes, espinacas, zanahorias, setas, ternera y un huevo frito encima. Se puede mezclar de forma segura sin picante añadiendo solo un chorrito de aceite de sésamo y soja.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 4: Dakgangjeong -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 mb-4">
+                            <!-- Chicken & Soda SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12,40 C12,18 28,12 40,12 C46,12 52,18 52,24 C52,36 32,52 12,40 Z" fill="#f59e0b"/>
+                                <rect x="42" y="32" width="12" height="24" rx="3" fill="#ef4444"/>
+                                <path d="M48,32 L48,22" stroke="#374151" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Dakgangjeong (Pollo crujiente con refresco)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">닭강정 / 한국식 치킨 & 음료</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Bocaditos de pollo deshuesado frito con un rebozado extra crujiente y cubiertos con una deliciosa salsa dulce de miel y soja (¡no picante!). Es la comida preferida para compartir al aire libre y disfrutar de un picnic nocturno en el río Han acompañándolo de un refresco bien frío.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 5: Japchae -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-4">
+                            <!-- Japchae Noodle SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12,24 Q24,12 36,24 T60,24" stroke="#d97706" stroke-width="3" fill="none"/>
+                                <path d="M8,32 Q24,20 40,32 T56,32" stroke="#b45309" stroke-width="3" fill="none"/>
+                                <path d="M14,40 Q28,28 42,40 T50,45" stroke="#f59e0b" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Japchae (Fideos dulces de boniato)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">잡채</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Fideos transparentes de almidón de batata salteados con espinacas, zanahoria, setas y finas tiras de ternera en una base de soja y aceite de sésamo. Es dulce, sabroso y tiene una textura suave y elástica súper divertida de comer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 6: Mandu -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-4">
+                            <!-- Mandu Dumpling SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12,40 C12,24 24,20 32,20 C40,20 52,24 52,40 Z" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+                                <path d="M22,25 C25,28 28,28 32,25" stroke="#d1d5db" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="12" y1="40" x2="52" y2="40" stroke="#9ca3af" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Mandu (Empanadillas coreanas)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">만두</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Las empanadillas locales coreanas cocinadas al vapor o fritas. Vienen rellenas de deliciosa carne picada de cerdo o ternera, verduras frescas y fideos. Su sabor suave y jugoso resulta muy familiar y encantador para el público europeo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 7: Kimbap -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 mb-4">
+                            <!-- Kimbap SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="24" fill="#1f2937" stroke="#111827" stroke-width="2"/>
+                                <circle cx="32" cy="32" r="20" fill="#ffffff"/>
+                                <rect x="24" y="31" width="16" height="4" rx="1" fill="#f97316"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Kimbap (Rollos de arroz y algas)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">김밥</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Ligeros y deliciosos rollos de arroz envueltos en alga marina nori con zanahoria, espinacas, huevo, jamón y rábano. Es un snack sano, fresco y muy cómodo para llevar de excursión por los parques nacionales de Seúl.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 8: Hotteok -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 mb-4">
+                            <!-- Hotteok Sweet Pancake SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="22" fill="#d97706" stroke="#b45309" stroke-width="2"/>
+                                <path d="M20,32 Q32,24 44,32" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Hotteok (Tortita dulce de sirope)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">호떡</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Una tortita caliente frita a la plancha rellena de azúcar moreno derretido con canela, miel y cacahuetes picados. Al morderla, se libera un delicioso sirope dulce. ¡Es el postre callejero más popular y querido del país!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 9: Gamjajeon (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-700 mb-4">
+                            <!-- Potato Pancake SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="22" fill="#eab308" stroke="#d97706" stroke-width="2"/>
+                                <path d="M18,30 C22,25 42,25 46,30" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M20,38 C24,34 40,34 44,38" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Gamjajeon (Tortitas crujientes de patata)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">감자전</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Se asemeja mucho a la tortilla de patata o a los clásicos "Rösti" europeos. Hecho puramente de patata rallada y frita hasta quedar súper crujiente por fuera y tierna por dentro. Tiene un sabor suave y reconfortante delicioso que fascina a los occidentales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 10: Tteokgalbi (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mb-4">
+                            <!-- Patty SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="14" y="24" width="36" height="18" rx="8" fill="#b91c1c" stroke="#991b1b" stroke-width="2"/>
+                                <line x1="20" y1="28" x2="30" y2="38" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="30" y1="28" x2="40" y2="38" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Tteokgalbi (Albóndigas de ternera premium)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">떡갈비</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Carne de costilla de ternera picada finamente, marinada en salsa de soja dulce, moldeada y cocinada a la parrilla. Su textura y sabor jugoso recuerdan a un filete ruso o hamburguesa premium. Es suave, tierno, dulce y completamente libre de picante.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 11: Samgyetang (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-4">
+                            <!-- Chicken Soup Pot SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="32" cy="38" rx="22" ry="12" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                                <path d="M12,38 L12,48 C12,52 20,54 32,54 C44,54 52,52 52,48 L52,38" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                                <path d="M22,26 C22,20 42,20 42,26" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Samgyetang (Sopa de pollo con ginseng)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">삼계탕</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Una sopa caliente súper reconfortante hecha con un pequeño pollo entero relleno de arroz glutinoso, ginseng, ajo y azufaifo, cocinado lentamente en un caldo blanco. Su sabor es sumamente suave, herbal, muy revitalizante y apto para todo tipo de paladares.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 12: Kalguksu (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 mb-4">
+                            <!-- Noodle Bowl SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="32" cy="36" rx="20" ry="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+                                <path d="M14,36 L14,44 C14,50 22,52 32,52 C42,52 50,50 50,44 L50,36" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+                                <path d="M18,30 C24,24 38,24 46,30" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Kalguksu (Sopa de fideos de trigo)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">칼국수</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Fideos de trigo cortados a mano y servidos en un tazón gigante de caldo caliente a base de verduras o almejas frescas. La textura de la pasta y el sabor sutil y limpio del caldo la convierten en una opción familiar y muy reconfortante para los europeos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 13: Jjimdak (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 mb-4">
+                            <!-- Stew Chicken SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="32" cy="34" rx="22" ry="12" fill="#d97706" stroke="#b45309" stroke-width="2"/>
+                                <rect x="20" y="24" width="8" height="8" rx="2" fill="#34d399"/>
+                                <rect x="36" y="22" width="10" height="10" rx="2" fill="#fb923c"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Jjimdak (Pollo guisado agridulce)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">안동찜닭 (순한맛)</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Un delicioso plato de pollo troceado, patatas, zanahorias y cebollas guisados a fuego lento en una espesa salsa dulce a base de salsa de soja suave. Se sirve con fideos transparentes y se puede pedir sin picante para saborear su delicioso dulzor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 14: Bingsu (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-cyan-50 rounded-2xl flex items-center justify-center text-cyan-600 mb-4">
+                            <!-- Shaved Ice SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16,20 L48,20 L40,50 L24,50 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                                <circle cx="32" cy="16" r="10" fill="#38bdf8"/>
+                                <circle cx="32" cy="12" r="4" fill="#ef4444"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Bingsu (Helado de nieve de mango/fresa)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">빙수</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            El postre coreano por excelencia que fascina a los jóvenes extranjeros. Consiste en hielo a base de leche finamente rallado que se asemeja a nieve pura, cubierto con dulces frutas frescas (como mango o fresa) y leche condensada.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Item 15: Pajeon (NEW!) -->
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-full h-32 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-4">
+                            <!-- Seafood Pancake SVG -->
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="32" r="22" fill="#a7f3d0" stroke="#059669" stroke-width="2"/>
+                                <path d="M18,22 L46,42" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M22,42 L42,18" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Pajeon (Crepe tradicional de cebolleta)</h3>
+                        <p class="text-xs text-emerald-700 font-bold uppercase tracking-wider mb-2">해물파전 / 파전</p>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            A menudo se describe como la versión coreana de un crepe salado gigante. Se cocina en una sarten plana combinando harina, abundante cebolleta, verduras variadas y gambas o calamares. Crujiente, sabroso y perfecto para compartir.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Warning/Note on Korean Food Spice Levels -->
+            <div class="bg-red-50 rounded-2xl p-6 border border-red-100 flex items-start space-x-4">
+                <div class="bg-red-500 text-white p-3 rounded-xl">
+                    <i class="fa-solid fa-fire text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">⚠️ Nota importante sobre el picante (Picante Coreano)</h4>
+                    <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                        Dado que la gastronomía española no suele utilizar chiles muy fuertes, te aconsejamos pedir platos sin picante o de nivel súper suave. Siempre puedes solicitar que no pique nada diciendo la palabra clave: <span class="font-bold text-red-600">"An-mep-gue he-chu-se-yo"</span> (Menos picante, por favor).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ITINERARY PLANNER -->
+        <section id="sec-itinerary" class="tab-content hidden space-y-12">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-100/60 px-3 py-1 rounded-full">Mi Itinerario</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Rutas sugeridas para aprovechar tu viaje de trabajo</h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">Propuestas sencillas pensadas para realizar en tus tardes libres o en un día completo de fin de semana.</p>
+            </div>
+
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="filterItinerary('half')" id="btn-itin-half" class="itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-900 text-white transition">
+                    🌙 Ruta Express de Tarde (Tarde/Noche)
+                </button>
+                <button onclick="filterItinerary('full')" id="btn-itin-full" class="itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    ☀️ Un Día Completo (Fin de Semana)
+                </button>
+            </div>
+
+            <!-- Itinerary Timeline Card -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 md:p-8 card-shadow">
+                
+                <!-- Half Day Timeline -->
+                <div id="itin-half-view" class="space-y-8 relative before:absolute before:inset-y-1 before:left-3 md:before:left-6 before:w-1 before:bg-slate-100">
+                    
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">18:00</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Paseo de diseño vanguardista en DDP</h4>
+                        <p class="text-slate-600 text-sm mt-1">Visita el espectacular Dongdaemun Design Plaza (DDP), un impresionante hito arquitectónico iluminado.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">19:30</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Cena clásica de Bulgogi</h4>
+                        <p class="text-slate-600 text-sm mt-1">Disfruta de una cena súper sabrosa y nada picante a base de Bulgogi de ternera con arroz en un restaurante tradicional cercano.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">21:30</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Paseo nocturno por Cheonggyecheon</h4>
+                        <p class="text-slate-600 text-sm mt-1">Baja a caminar junto al arroyo Cheonggyecheon para disfrutar de un ambiente de paz y frescura antes de volver al hotel.</p>
+                    </div>
+
+                </div>
+
+                <!-- Full Day Timeline (Hidden by default) -->
+                <div id="itin-full-view" class="hidden space-y-8 relative before:absolute before:inset-y-1 before:left-3 md:before:left-6 before:w-1 before:bg-slate-100">
+                    
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">10:00</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Palacio Real Gyeongbokgung</h4>
+                        <p class="text-slate-600 text-sm mt-1">Pasea por el majestuoso palacio real vistiendo un Hanok tradicional para conseguir fotos y recuerdos increíbles.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">12:30</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Almuerzo de Bibimbap saludable en Insadong</h4>
+                        <p class="text-slate-600 text-sm mt-1">Prueba el famoso plato nacional Bibimbap de arroz y frescas verduras en el pintoresco callejón artístico de Insadong.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">15:00</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Callejones clásicos de Bukchon</h4>
+                        <p class="text-slate-600 text-sm mt-1">Explora la hermosa aldea de casas tradicionales Hanok y tómate un delicioso té tradicional en una cafetería.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">18:00</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Cena divertida en el Mercado de Gwangjang</h4>
+                        <p class="text-slate-600 text-sm mt-1">Siéntate en sus puestos centrales para cenar al estilo raciones/tapas con tortitas de verduras recién cocinadas.</p>
+                    </div>
+
+                    <div class="relative pl-10 md:pl-16">
+                        <div class="absolute left-1 md:left-4 top-1.5 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white flex items-center justify-center shadow"></div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">21:00</span>
+                        <h4 class="text-lg font-extrabold text-slate-900 mt-2">Dakgangjeong y Fuente de Colores en el Río Han</h4>
+                        <p class="text-slate-600 text-sm mt-1">Finaliza un día espectacular comiendo crujiente pollo agridulce con refrescos en el césped frente al espectáculo del Río Han.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 4: SURVIVAL KOREAN -->
+        <section id="sec-survival" class="tab-content hidden space-y-12">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-teal-600 bg-teal-100/60 px-3 py-1 rounded-full">Idioma</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Español-Coreano: Frases clave de supervivencia</h2>
+                <p class="text-slate-500 mt-2 text-sm md:text-base">Guarda una captura de pantalla de estas útiles expresiones. Te facilitarán enormemente la comunicación en restaurantes, transportes y en el día a día.</p>
+            </div>
+
+            <!-- Phrase Card List -->
+            <div class="grid gap-6 md:grid-cols-2">
+                
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">👋</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">안녕하세요!</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "An-nyeong-ha-se-yo!"</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> ¡Hola! / Buenos días</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Saludo formal y educado para todos.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">🙏</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">감사합니다!</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "Kam-sa-ham-ni-da!"</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> ¡Gracias!</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Imprescindible tras recibir un servicio o ayuda.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">💖</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">정말 감사합니다!</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "Jeong-mal kam-sa-ham-ni-da!"</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> ¡Muchas gracias!</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Para agradecer con un gran aprecio e ilusión.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">🌶️</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">안 맵게 해주세요.</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "An-mep-gue he-chu-se-yo."</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> No lo haga picante, por favor.</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Fundamental en restaurantes tradicionales.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">🥤</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">음료수 주세요!</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "Um-ryo-su chu-se-yo!"</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> ¡Un refresco/bebida, por favor!</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Para pedir tu refresco favorito en cualquier mesa.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">📍</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">여기가 어디예요?</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "Yo-gui-ga o-di-ye-yo?"</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> ¿Dónde está esto? / ¿Dónde estoy?</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: Útil para preguntar direcciones en la calle.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-100 p-6 card-shadow flex items-start space-x-4">
+                    <span class="text-3xl">💳</span>
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">카드로 계산할게요.</h4>
+                        <p class="text-xs text-amber-700 font-bold uppercase tracking-wider mb-2">Pronunciación: "Ka-du-ro gue-san-jal-gue-yo."</p>
+                        <p class="text-slate-500 text-sm"><span class="font-semibold text-slate-800">Traducción:</span> Pagaré con tarjeta.</p>
+                        <p class="text-slate-400 text-xs mt-1">Uso: El pago con tarjeta de crédito está totalmente extendido.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 border-t border-slate-800 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <p class="text-sm font-bold text-slate-200">¡Disfruta de Seúl al máximo con tu amigo!</p>
+            <p class="text-xs">Esta guía express de viaje ha sido creada especialmente para ayudar a viajeros de España en su primera visita a Seúl.</p>
+            <p class="text-xs text-slate-500">&copy; 2026 Seúl Guía Exprés. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript For Interaction and Tab Swapping -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Deactivate all navigation buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-amber-600', 'bg-amber-50');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-50');
+            });
+
+            // Show selected tab content
+            const activeContent = document.getElementById(`sec-${tabName}`);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.add('block');
+            }
+
+            // Activate current navigation button
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-50');
+                activeBtn.classList.add('text-amber-600', 'bg-amber-50');
+            }
+
+            // Smooth scroll adjustment
+            window.scrollTo({
+                top: document.querySelector('nav').offsetTop - 10,
+                behavior: 'smooth'
+            });
+        }
+
+        function filterItinerary(type) {
+            const halfView = document.getElementById('itin-half-view');
+            const fullView = document.getElementById('itin-full-view');
+            
+            const btnHalf = document.getElementById('btn-itin-half');
+            const btnFull = document.getElementById('btn-itin-full');
+
+            if (type === 'half') {
+                halfView.classList.remove('hidden');
+                fullView.classList.add('hidden');
+                
+                btnHalf.className = "itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-900 text-white transition";
+                btnFull.className = "itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+            } else {
+                halfView.classList.add('hidden');
+                fullView.classList.remove('hidden');
+
+                btnFull.className = "itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-900 text-white transition";
+                btnHalf.className = "itin-toggle-btn px-4 py-2 font-bold text-xs md:text-sm rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+            }
+        }
+    </script>
+</body>
+</html>
